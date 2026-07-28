@@ -50,3 +50,79 @@ Then('the response contains n-1 programs', () => {
   I.expectEqualValue(mockApiService.programs.length, oldProgramsLength-1);
 });
 
+Then('the response is an array of programs', () => {
+    I.expectArray(mockApiService.response.data);
+});
+
+Then('each program has the following properties with values of type', (table: any) => {
+    mockApiService.response.data.forEach((program:any) => {
+    I.expectProperties(program, {
+      id: 'number',
+      title: 'string',
+      category: 'string',
+      updated: 'date',
+      created: 'date',
+      device: 'object',
+      tasks: 'array'
+    });
+
+    program.tasks.forEach((task:any) => {
+      I.expectProperties(task, {
+        title: 'string',
+        questions: 'array',
+        measurements: 'array'
+      });
+
+      task.questions.forEach((question: any) => {
+        I.expectProperties(question, {
+          _id: 'string',
+          text: 'string',
+          answer: 'number'
+        });
+      });
+
+      task.measurements.forEach((measurement: any) => {
+        I.expectProperties(measurement, {
+          _id: 'string',
+          indicator: 'string',
+          measure: 'number'
+        });
+      });
+    });
+  });
+});
+
+Then('tasks contains objects where each object has the following properties with values of type', () => {
+  mockApiService.response.data.forEach((program: any) => {
+    program.tasks.forEach((task: any) => {
+      I.expectString(task.title);
+      I.expectArray(task.questions);
+      I.expectArray(task.measurements);
+    });
+  });
+});
+
+Then('questions contains objects where each object has the following properties with values of type', () => {
+  mockApiService.response.data.forEach((program: any) => {
+    program.tasks.forEach((task: any) => {
+      task.questions.forEach((question: any) => {
+        I.expectString(question._id);
+        I.expectString(question.text);
+        I.expectNumber(question.answer);
+      });
+    });
+  });
+});
+
+
+Then('measurements contains objects where each object has the following properties with values of type', () => {
+  mockApiService.response.data.forEach((program: any) => {
+    program.tasks.forEach((task: any) => {
+      task.measurements.forEach((measurement: any) => {
+        I.expectString(measurement._id);
+        I.expectString(measurement.indicator);
+        I.expectNumber(measurement.measure);
+      });
+    });
+  });
+});

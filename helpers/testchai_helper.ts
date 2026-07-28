@@ -77,6 +77,42 @@ class TestChai extends Helper {
   expectAtLeast(actual, expected){
     expect(actual).to.be.at.least(expected);
   }
+
+  expectArray(actual) {
+  return expect(actual).to.be.an('array');
 }
+
+expectDate(actual) {
+  return expect(new Date(actual).toString()).to.not.equal('Invalid Date');
+}
+
+expectProperties(actual, schema) {
+  Object.entries(schema).forEach(([property, type]) => {
+    expect(actual).to.have.property(property);
+
+    switch (type) {
+      case 'string':
+        expect(actual[property]).to.be.a('string');
+        break;
+      case 'number':
+    expect(Number(actual[property])).to.not.be.NaN;
+    break;
+      case 'object':
+        expect(actual[property]).to.be.an('object');
+        break;
+      case 'array':
+        expect(actual[property]).to.be.an('array');
+        break;
+      case 'date':
+    expect(actual[property]).to.be.a('string');
+    expect(new Date(actual[property]).toString()).to.not.equal('Invalid Date');
+    break;
+    }
+  });
+}
+
+}
+
+
 
 export = TestChai;
